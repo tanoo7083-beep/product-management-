@@ -1,0 +1,55 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+class Product {
+private:
+    string productName;
+    double price;
+    int quantity;
+
+public:
+    void setProductName(string name) {
+        productName = name;
+    }
+    string getProductName() {
+        return productName;
+    }
+    void setPrice(double p) {
+        if (p >= 0) {
+            price = p;
+        } else {
+            cout << "Error: Price cannot be negative!" << endl;
+            price = 0;
+        }
+    }
+    double getPrice() {
+        return price;
+    }
+    void setQuantity(int q) {
+        if (q >= 0) {
+            quantity = q;
+        } else {
+            cout << "Error: Quantity cannot be negative!" << endl;
+            quantity = 0;
+        }
+    }
+    int getQuantity() {
+        return quantity;
+    }
+    void displayInfo() {
+        cout << "---- Product Info ----" << endl;
+        cout << "Name: " << productName << endl;
+        cout << "Price: " << price << endl;
+        cout << "Quantity: " << quantity << endl;
+    }
+};
+
+int main() {
+    Product p1;
+    p1.setProductName("Laptop");
+    p1.setPrice(2500);
+    p1.setQuantity(5);
+    p1.displayInfo();
+    return 0;
+}
